@@ -1,0 +1,9 @@
+model DanhMuc {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  ten_danh_muc String   @unique
+  mo_ta        String?
+
+  san_phams    SanPham[]
+
+  @@map("danh_muc")
+}

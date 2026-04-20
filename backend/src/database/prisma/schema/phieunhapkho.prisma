@@ -1,0 +1,16 @@
+model PhieuNhapKho {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  id_nha_cung_cap String
+  id_nguoi_dung   String
+  tong_tien       Float
+  tien_da_tra     Float    @default(0)
+  trang_thai      String   @default("hoan_thanh") // 'cho_xu_ly', 'hoan_thanh', 'da_huy'
+  ngay_tao        DateTime @default(now())
+
+  nha_cung_cap    NhaCungCap @relation(fields: [id_nha_cung_cap], references: [id])
+  nguoi_dung      NguoiDung  @relation(fields: [id_nguoi_dung], references: [id])
+
+  chi_tiet_phieu_nhaps ChiTietPhieuNhap[]
+  
+  @@map("phieu_nhap_kho")
+}

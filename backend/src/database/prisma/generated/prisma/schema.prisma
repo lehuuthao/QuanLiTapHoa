@@ -1,0 +1,170 @@
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../generated/prisma"
+  previewFeatures = ["prismaSchemaFolder"]
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model ChiTietHoaDon {
+  id              String @id @default(auto()) @map("_id") @db.ObjectId
+  id_hoa_don      String
+  id_san_pham     String
+  so_luong        Int
+  gia_ban_thuc_te Float
+
+  hoa_don_ban HoaDonBan @relation(fields: [id_hoa_don], references: [id], onDelete: Cascade)
+  san_pham    SanPham   @relation(fields: [id_san_pham], references: [id])
+
+  @@map("chi_tiet_hoa_don")
+}
+
+model ChiTietPhieuNhap {
+  id               String @id @default(auto()) @map("_id") @db.ObjectId
+  id_phieu_nhap    String
+  id_san_pham      String
+  so_luong         Int
+  gia_nhap_thuc_te Float
+
+  // Khóa ngoại
+  phieu_nhap_kho PhieuNhapKho @relation(fields: [id_phieu_nhap], references: [id], onDelete: Cascade)
+  san_pham       SanPham      @relation(fields: [id_san_pham], references: [id])
+
+  @@map("chi_tiet_phieu_nhap")
+}
+
+model DanhMuc {
+  id           String  @id @default(auto()) @map("_id") @db.ObjectId
+  ten_danh_muc String  @unique
+  mo_ta        String?
+
+  san_phams SanPham[]
+
+  @@map("danh_muc")
+}
+
+enum isGender {
+  NAM
+  NU
+  KHAC
+}
+
+enum VaiTro {
+  QUAN_TRI
+  THU_NGAN
+}
+
+enum loaiXh {
+  Facebook
+  Zalo
+  Instagram
+  Tiktok
+}
+
+model HoaDonBan {
+  id                     String   @id @default(auto()) @map("_id") @db.ObjectId
+  id_nguoi_dung          String
+  id_khach_hang          String
+  tong_tien              Float
+  tien_khach_dua         Float
+  phuong_thuc_thanh_toan String   @default("tien_mat") // 'tien_mat', 'chuyen_khoan'
+  trang_thai             String   @default("hoan_thanh")
+  ngay_tao               DateTime @default(now())
+
+  // Khóa ngoại
+  nguoi_dung NguoiDung  @relation(fields: [id_nguoi_dung], references: [id])
+  khach_hang KhachHang? @relation(fields: [id_khach_hang], references: [id])
+
+  // Quan hệ
+  chi_tiet_hoa_dons ChiTietHoaDon[]
+
+  @@map("hoa_don_ban")
+}
+
+model KhachHang {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  ten_khach_hang String
+  so_dien_thoai  String   @unique
+  tien_no        Float    @default(0)
+  diem_tich_luy  Int      @default(0)
+  ngay_tao       DateTime @default(now())
+
+  hoa_don_bans HoaDonBan[]
+
+  @@map("khach_hang")
+}
+
+model NguoiDung {
+  id              String         @id @default(auto()) @map("_id") @db.ObjectId
+  ten_dang_nhap   String         @unique
+  mat_khau        String?
+  ho_ten          String?
+  vai_tro         VaiTro         @default(THU_NGAN)
+  ngay_tao        DateTime       @default(now())
+  gioi_tinh       isGender?
+  email           String?
+  so_dien_thoai   String?
+  ngay_cap_nhat   DateTime       @updatedAt
+  id_mxh          String?
+  loai_mxh        loaiXh?
+  phieu_nhap_khos PhieuNhapKho[]
+  hoa_don_bans    HoaDonBan[]
+
+  @@index([ten_dang_nhap, email])
+  @@map("nguoi_dung")
+}
+
+model NhaCungCap {
+  id               String @id @default(auto()) @map("_id") @db.ObjectId
+  ten_nha_cung_cap String
+  so_dien_thoai    String
+  dia_chi          String
+  tien_no          Float  @default(0)
+
+  san_phams       SanPham[]
+  phieu_nhap_khos PhieuNhapKho[]
+
+  @@map("nha_cung_cap")
+}
+
+model PhieuNhapKho {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  id_nha_cung_cap String
+  id_nguoi_dung   String
+  tong_tien       Float
+  tien_da_tra     Float    @default(0)
+  trang_thai      String   @default("hoan_thanh") // 'cho_xu_ly', 'hoan_thanh', 'da_huy'
+  ngay_tao        DateTime @default(now())
+
+  nha_cung_cap NhaCungCap @relation(fields: [id_nha_cung_cap], references: [id])
+  nguoi_dung   NguoiDung  @relation(fields: [id_nguoi_dung], references: [id])
+
+  chi_tiet_phieu_nhaps ChiTietPhieuNhap[]
+
+  @@map("phieu_nhap_kho")
+}
+
+model SanPham {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  ma_vach         String?   @unique
+  ten_san_pham    String
+  id_danh_muc     String
+  id_nha_cung_cap String
+  don_vi_tinh     String
+  gia_nhap        Float
+  gia_ban         Float
+  so_luong_ton    Int       @default(0)
+  ngay_tao        DateTime  @default(now())
+  ngay_cap_nhat   DateTime? @updatedAt
+
+  danh_muc     DanhMuc     @relation(fields: [id_danh_muc], references: [id])
+  nha_cung_cap NhaCungCap? @relation(fields: [id_nha_cung_cap], references: [id])
+
+  chi_tiet_phieu_nhaps ChiTietPhieuNhap[]
+  chi_tiet_hoa_dons    ChiTietHoaDon[]
+
+  @@map("san_pham")
+}

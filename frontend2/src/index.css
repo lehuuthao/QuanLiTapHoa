@@ -1,0 +1,41 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color:  #001640;
+}
+@import "tailwindcss";
+
+:root{
+  --cornflower-blue-50: #edf0ff;
+  --cornflower-blue-100: #d2daff;
+  --cornflower-blue-200: #a6b7ff;
+  --cornflower-blue-300: #7b99ff;
+  --cornflower-blue-400: #6d90ff;
+  --cornflower-blue-500: #5885ff;
+  --cornflower-blue-600: #3977ff;
+  --cornflower-blue-700: #0069f8;
+  --cornflower-blue-800: #005ddd;
+  --cornflower-blue-900: #0050c0;
+  --cornflower-blue-1000: #0049b2;
+  --cornflower-blue-1100: #0043a4;
+  --cornflower-blue-1200: #003c95;
+  --cornflower-blue-1300: #003687;
+  --cornflower-blue-1400: #002f78;
+  --cornflower-blue-1500: #00296a;
+  --cornflower-blue-1600: #00225c;
+  --cornflower-blue-1700: #001c4e;
+  --cornflower-blue-1800: #001640;
+  --cornflower-blue-1900: #000f31;
+  --cornflower-blue-2000: #2fdc10;
+}
+@theme light {
+    --color-cornflower-blue-1900: var(--cornflower-blue-1900);
+    --color-cornflower-blue-1400: var(--cornflower-blue-1400);
+    --color-cornflower-blue-2000: var(--cornflower-blue-2000);
+    --color-cornflower-blue-300: var(--cornflower-blue-300);
+    --color-cornflower-blue-50: var(--cornflower-blue-50)
+
+}
+
+
+

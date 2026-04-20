@@ -1,0 +1,13 @@
+model ChiTietPhieuNhap {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  id_phieu_nhap    String
+  id_san_pham      String
+  so_luong         Int
+  gia_nhap_thuc_te Float
+
+  // Khóa ngoại
+  phieu_nhap_kho   PhieuNhapKho @relation(fields: [id_phieu_nhap], references: [id], onDelete: Cascade)
+  san_pham         SanPham      @relation(fields: [id_san_pham], references: [id])
+
+  @@map("chi_tiet_phieu_nhap")
+}

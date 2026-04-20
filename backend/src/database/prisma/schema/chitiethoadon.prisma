@@ -1,0 +1,12 @@
+model ChiTietHoaDon {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  id_hoa_don        String
+  id_san_pham       String
+  so_luong          Int
+  gia_ban_thuc_te   Float
+
+  hoa_don_ban       HoaDonBan @relation(fields: [id_hoa_don], references: [id], onDelete: Cascade)
+  san_pham          SanPham   @relation(fields: [id_san_pham], references: [id])
+
+  @@map("chi_tiet_hoa_don")
+}

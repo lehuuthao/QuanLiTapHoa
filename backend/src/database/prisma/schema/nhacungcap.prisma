@@ -1,0 +1,12 @@
+model NhaCungCap {
+  id               String    @id @default(auto()) @map("_id") @db.ObjectId
+  ten_nha_cung_cap String
+  so_dien_thoai    String
+  dia_chi          String   
+  tien_no          Float    @default(0)
+
+  san_phams        SanPham[]
+  phieu_nhap_khos  PhieuNhapKho[]
+
+  @@map("nha_cung_cap")
+}

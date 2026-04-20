@@ -1,0 +1,20 @@
+model NguoiDung {
+  id            String     @id @default(auto()) @map("_id") @db.ObjectId
+  ten_dang_nhap String     @unique
+  mat_khau      String?
+  ho_ten        String?
+  vai_tro       VaiTro     @default(THU_NGAN)
+  ngay_tao      DateTime   @default(now())
+  gioi_tinh      isGender?
+  email           String?
+  so_dien_thoai   String?
+  ngay_cap_nhat   DateTime @updatedAt
+  id_mxh         String?
+  loai_mxh       loaiXh?
+  phieu_nhap_khos PhieuNhapKho[]
+  hoa_don_bans    HoaDonBan[]
+ 
+  @@index([ho_ten])
+  @@map("nguoi_dung")
+}
+

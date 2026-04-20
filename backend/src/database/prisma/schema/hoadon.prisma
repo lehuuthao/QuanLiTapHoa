@@ -1,0 +1,19 @@
+model HoaDonBan {
+  id                     String    @id @default(auto()) @map("_id") @db.ObjectId
+  id_nguoi_dung          String
+  id_khach_hang          String
+  tong_tien              Float
+  tien_khach_dua         Float
+  phuong_thuc_thanh_toan String   @default("tien_mat") // 'tien_mat', 'chuyen_khoan'
+  trang_thai             String   @default("hoan_thanh")
+  ngay_tao               DateTime @default(now())
+
+  // Khóa ngoại
+  nguoi_dung             NguoiDung  @relation(fields: [id_nguoi_dung], references: [id])
+  khach_hang             KhachHang? @relation(fields: [id_khach_hang], references: [id])
+
+  // Quan hệ
+  chi_tiet_hoa_dons      ChiTietHoaDon[]
+
+  @@map("hoa_don_ban")
+}

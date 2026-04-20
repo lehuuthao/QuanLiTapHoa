@@ -1,0 +1,18 @@
+enum isGender{
+    NAM
+    NU
+    KHAC
+}
+
+enum VaiTro {
+  QUAN_TRI
+  THU_NGAN
+  KHACH_HANG
+}
+
+enum loaiXh{
+  Facebook
+  Zalo
+  Instagram
+  Tiktok
+}

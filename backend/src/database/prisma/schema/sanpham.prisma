@@ -1,0 +1,21 @@
+model SanPham {
+  id              String      @id @default(auto()) @map("_id") @db.ObjectId
+  ma_vach         String?     @unique
+  ten_san_pham    String
+  id_danh_muc     String
+  id_nha_cung_cap String
+  don_vi_tinh     String
+  gia_nhap        Float
+  gia_ban         Float
+  so_luong_ton    Int         @default(0)
+  ngay_tao        DateTime    @default(now())
+  ngay_cap_nhat   DateTime?   @updatedAt
+  
+  danh_muc        DanhMuc      @relation(fields: [id_danh_muc], references: [id])
+  nha_cung_cap    NhaCungCap?  @relation(fields: [id_nha_cung_cap], references: [id])
+
+  chi_tiet_phieu_nhaps ChiTietPhieuNhap[]
+  chi_tiet_hoa_dons    ChiTietHoaDon[]
+
+  @@map("san_pham")
+}
